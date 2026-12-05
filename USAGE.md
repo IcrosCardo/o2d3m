@@ -76,11 +76,14 @@ dhewm3 +set fs_savepath example +disconnect +dmap example +map example
 - El UV de textura es fijo estilo Quake (`0.03125` ≈ 32 unidades por textura).
 - Ideal para **blockout rápido**, no para geometría final detallada.
 
-## Flujo recomendado con Blender
+## Flujo con Blender 3.6
 
-1. Modela en Blender con unidades en metros (o ajusta `--scale`).
-2. Exporta como OBJ (sin materiales complejos si no vas a mapearlos).
-3. Usa nombres de objeto con el prefijo `class_` para entidades.
+Ver la guía completa en **[BLENDER.md](BLENDER.md)** (configuración de exportación, convenciones, script de ayuda y limitaciones).
+
+Resumen rápido:
+1. Modela en Blender.
+2. Nombra objetos con prefijo `class_` para entidades.
+3. Exporta OBJ (Forward -Y o Y, Up Z, Apply Modifiers).
 4. Convierte con o2d3m.
-5. Compila el mapa con `dmap` y prueba en dhewm3.
+5. `dmap` + prueba en dhewm3.
 6. Retoca en DarkRadiant si hace falta.
