@@ -59,12 +59,35 @@ Si el nombre empieza por `class_`, se trata como entidad:
 
 **Importante**: si el mesh tiene exactamente **2 caras** (`isPlane()`), se trata como entidad de punto (sin brushes). Si tiene más caras, se genera una brush entity.
 
-## Ejemplo incluido
+## Convertir y probar (guía rápida)
+
+### 1. Convertir el OBJ
+
+```bash
+# Básico
+./build/o2d3m -o mi_mapa.map mi_modelo.obj
+
+# Con opciones útiles
+./build/o2d3m --no-monster-attack --scale 32 -o mi_mapa.map mi_modelo.obj
+```
+
+### 2. Probar el mapa con dhewm3
+
+Coloca el `.map` generado en una carpeta accesible (por ejemplo la misma donde estás o en `base/maps/`).
+
+```bash
+# Ejemplo simple (ajusta la ruta de fs_savepath)
+dhewm3 +set fs_savepath . +disconnect +dmap mi_mapa +map mi_mapa
+```
+
+- `+dmap mi_mapa` → compila el mapa
+- `+map mi_mapa` → lo carga
+
+### 3. Usar el ejemplo incluido
 
 ```bash
 ./build/o2d3m --no-monster-attack -o example/base/maps/example.map example/src/example.obj
 
-# Probar con dhewm3
 dhewm3 +set fs_savepath example +disconnect +dmap example +map example
 ```
 
@@ -84,6 +107,6 @@ Resumen rápido:
 1. Modela en Blender.
 2. Nombra objetos con prefijo `class_` para entidades.
 3. Exporta OBJ (Forward -Y o Y, Up Z, Apply Modifiers).
-4. Convierte con o2d3m.
+4. Convierte con o2d3m (ver sección de arriba).
 5. `dmap` + prueba en dhewm3.
 6. Retoca en DarkRadiant si hace falta.
